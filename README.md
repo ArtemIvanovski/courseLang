@@ -275,7 +275,3 @@ python manage.py runserver
 ## Лицензия
 
 Этот проект создан в образовательных целях.
-
-## Автор
-
-ArtemIvanovski - [GitHub](https://github.com/ArtemIvanovski)
