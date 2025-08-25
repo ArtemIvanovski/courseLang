@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-Панель</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        .user-profile h1 {
+            font-size: 18px;
+            margin: 0;
+            color: white;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        .logout-link {
+            align-self: flex-end;
+        }
+        .logout-link a {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .logout-link a:hover {
+            background-color: #c82333;
+        }
+        h2 {
+            font-size: 24px;
+            color: #007bff;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .nav-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            width: 100%;
+        }
+        .nav-links a {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            text-align: center;
+            transition: background-color 0.3s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+        .nav-links a:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo" onclick="window.location.href='/home'">
+            <img src="https://play-lh.googleusercontent.com/CpfKRpAJFFf6zCw466nf9c_wGabMTH-NO1SPIiYGbHzWoth1S-XIo9dhsro2K2zOhg=w240-h480" alt="Логотип">
+            <h1>LinguaWorld</h1>
+        </div>
+        <div class="user-profile">
+            <h1>Добро пожаловать, администратор!</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="logout-link">
+            <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+        </div>
+        <h2>Управление данными</h2>
+        <div class="nav-links">
+            <a href="{% url 'language_list' %}"><i class="fas fa-globe"></i> Управление языками</a>
+            <a href="{% url 'tests_list' %}"><i class="fas fa-file-alt"></i> Управление тестами</a>
+            <a href="{% url 'course_list' %}"><i class="fas fa-book"></i> Управление курсами</a>
+            <a href="{% url 'user_list' %}"><i class="fas fa-users"></i> Просмотр пользователей</a>
+            <a href="{% url 'course_stats' %}"><i class="fas fa-chart-line"></i> Статистика курсов</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 LinguaWorld. Все права защищены.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Динамика тестов</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Обеспечивает, чтобы футер был внизу */
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        h3 {
+            text-align: center;
+            color: #444;
+            margin: 20px 0;
+        }
+
+        .chart-container {
+            width: 100%;
+            max-width: 800px; /* Увеличиваем ширину графиков */
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin: 20px auto; /* Центрируем графики */
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #6c757d; /* Цвет кнопки "Вернуться в профиль" */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+            width: 200px; /* Фиксированная ширина для кнопки */
+            align-self: center; /* Центрируем кнопку */
+        }
+
+        button:hover {
+            background-color: #5a6268; /* Цвет кнопки при наведении */
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            margin-top: auto; /* Отодвигает футер в конец страницы */
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo" onclick="window.location.href='/home'">
+        <img src="https://play-lh.googleusercontent.com/CpfKRpAJFFf6zCw466nf9c_wGabMTH-NO1SPIiYGbHzWoth1S-XIo9dhsro2K2zOhg=w240-h480" alt="Логотип">
+        <h1>LinguaWorld</h1>
+    </div>
+</header>
+
+<h3>Динамика тестов по языкам</h3>
+
+<button onclick="window.location.href='{% url 'profile' %}'">Вернуться в профиль</button>
+
+{% for language, chart in languages_data.items %}
+    <div class="chart-container">
+        <h2>{{ language }}</h2>
+        <canvas id="chart_{{ language }}"></canvas>
+        <script>
+            var ctx = document.getElementById('chart_{{ language }}').getContext('2d');
+
+            // Преобразование уровней в числовые значения
+            var proficiencyLevels = {
+                'A1': 1,
+                'A2': 2,
+                'B1': 3,
+                'B2': 4,
+                'C1': 5,
+                'C2': 6
+            };
+
+            // Преобразуем данные в числовые значения
+            var scores = {{ chart.scores|safe }}.map(level => proficiencyLevels[level] || 0);
+            var maxLevel = Object.keys(proficiencyLevels).length;
+
+            var chartData = {
+                labels: {{ chart.dates|safe }},
+                datasets: [{
+                    label: 'Уровень владения языком',
+                    data: scores,
+                    borderColor: 'rgb(75, 192, 192)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderWidth: 2,
+                    fill: false
+                }]
+            };
+
+            new Chart(ctx, {
+                type: 'line',
+                data: chartData,
+                options: {
+                    scales: {
+                        x: {
+                            type: 'category',
+                            title: { display: true, text: 'Дата' }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            max: maxLevel,
+                            title: { display: true, text: 'Уровень' },
+                            ticks: {
+                                callback: function(value) {
+                                    return Object.keys(proficiencyLevels).find(key => proficiencyLevels[key] === value);
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        </script>
+    </div>
+{% endfor %}
+<footer>
+    <p>&copy; 2023 LinguaWorld. Все права защищены.</p>
+</footer>
+</body>
+</html>

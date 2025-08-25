@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список пользователей</title>
+    <!-- Подключение шрифтов -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Общие стили */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        .user-profile h1 {
+            font-size: 18px;
+            margin: 0;
+            color: white;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .button-container {
+            text-align: right;
+            margin-top: 20px;
+        }
+        .button-container button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .button-container button:hover {
+            background-color: #0056b3;
+        }
+        .user-stats {
+            display: none;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="logo" onclick="window.location.href='/home'">
+            <img src="https://play-lh.googleusercontent.com/CpfKRpAJFFf6zCw466nf9c_wGabMTH-NO1SPIiYGbHzWoth1S-XIo9dhsro2K2zOhg=w240-h480" alt="Логотип">
+            <h1>LinguaWorld</h1>
+        </div>
+        <div class="user-profile">
+            <h1>Добро пожаловать, администратор!</h1>
+        </div>
+    </header>
+
+    <!-- Основной контейнер -->
+    <div class="container">
+        <h1><i class="fas fa-users"></i> Список пользователей</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Имя</th>
+                    <th>Email</th>
+                    <th>Логин</th>
+                    <th>Активен</th>
+                    <th>Последний вход</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>{{ user.name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.login }}</td>
+                        <td>{% if user.is_active %}Да{% else %}Нет{% endif %}</td>
+                        <td>{{ user.last_login|date:"d.m.Y H:i" }}</td>
+                        <td>
+                            <button onclick="fetchUser('{{ user.id }}', this)">Просмотр статистики</button>
+                        </td>
+                    </tr>
+                    <tr class="user-stats" id="stats-{{ user.id }}">
+                        <td colspan="6">
+                            <div id="userStatsContent-{{ user.id }}"></div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6">Пользователи не найдены.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="button-container">
+            <a href="{% url 'admin_panel' %}">
+                <button><i class="fas fa-arrow-left"></i> Назад</button>
+            </a>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <p>&copy; 2023 LinguaWorld. Все права защищены.</p>
+    </footer>
+
+    <script>
+        async function fetchUser(userId, button) {
+            const statsRow = document.getElementById(`stats-${userId}`);
+            const statsContent = document.getElementById(`userStatsContent-${userId}`);
+
+            // Переключаем видимость строки со статистикой
+            if (statsRow.style.display === 'none' || statsRow.style.display === '') {
+                try {
+                    const response = await fetch(`/getUser?id=${userId}`, {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': getCookie('csrftoken'),
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Ошибка при получении данных о пользователе');
+                    }
+
+                    const data = await response.json();
+                    displayUserStats(data, statsContent);
+                    statsRow.style.display = 'table-row';
+                } catch (error) {
+                    console.error('Ошибка:', error);
+                }
+            } else {
+                statsRow.style.display = 'none';
+            }
+        }
+
+        function displayUserStats(data, content) {
+            content.innerHTML = `<h3>Языки:</h3>`;
+
+            for (const [language, level] of Object.entries(data.languages)) {
+                content.innerHTML += `<p>${language}: ${level}</p>`;
+            }
+
+            content.innerHTML += `<h3>Курсы:</h3>`;
+            const coursesList = data.courses.map(course => {
+                if (course.status === "completed") {
+                    return `<p>${course.course_name} - Статус: ${course.status}</p>`;
+                } else {
+                    return `<p>${course.course_name} - Статус: ${course.status}, Проходимый этап: ${course.priority}</p>`;
+                }
+            }).join('');
+
+            content.innerHTML += coursesList;
+        }
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+</body>
+</html>

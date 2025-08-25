@@ -1,0 +1,202 @@
+[
+  {
+    "question": "1 ___ Kate nor I want to go to London.",
+    "options": ["Neither", "Both", "Either", "Not"],
+    "correct_answer": "Neither"
+  },
+  {
+    "question": "2 We ___ together since last year.",
+    "options": ["live", "are living", "lived", "’ve been living"],
+    "correct_answer": "’ve been living"
+  },
+  {
+    "question": "3 What’s the matter? You ___ sad.",
+    "options": ["see", "look like", "look", "’re look"],
+    "correct_answer": "look"
+  },
+  {
+    "question": "4 This food isn’t ___.",
+    "options": ["enough hot", "hot enough", "much hot", "very much hot"],
+    "correct_answer": "hot enough"
+  },
+  {
+    "question": "5 What ___ tomorrow night?",
+    "options": ["are you doing", "do you do", "you do", "are you do"],
+    "correct_answer": "are you doing"
+  },
+  {
+    "question": "6 There were ___ people at the match.",
+    "options": ["very little", "very small", "very few", "not much"],
+    "correct_answer": "very few"
+  },
+  {
+    "question": "7 They won’t ___ use their mobiles.",
+    "options": ["can", "be able", "be able to", "can to"],
+    "correct_answer": "be able to"
+  },
+  {
+    "question": "8 When is it going to stop ___?",
+    "options": ["to rain", "rain", "to raining", "raining"],
+    "correct_answer": "raining"
+  },
+  {
+    "question": "9 We enjoyed ___ at the party.",
+    "options": ["each", "each other", "ourselves", "us"],
+    "correct_answer": "ourselves"
+  },
+  {
+    "question": "10 His parents didn’t ___ him go out.",
+    "options": ["allow", "let", "permit", "leave"],
+    "correct_answer": "let"
+  },
+  {
+    "question": "11 We were really ___ with the weather.",
+    "options": ["disappointed", "disappoint", "disappointing", "disappointment"],
+    "correct_answer": "disappointed"
+  },
+  {
+    "question": "12 She doesn’t go to the gym ___.",
+    "options": ["no more", "no longer", "more", "any more"],
+    "correct_answer": "any more"
+  },
+  {
+    "question": "13 I studied chemistry at ___ university.",
+    "options": ["the", "–", "a", "an"],
+    "correct_answer": "–"
+  },
+  {
+    "question": "14 That’s the house ___ we live.",
+    "options": ["–", "which", "that", "where"],
+    "correct_answer": "where"
+  },
+  {
+    "question": "15 I have a bath ___ I get home.",
+    "options": ["as soon as", "as soon", "so soon that", "when that"],
+    "correct_answer": "as soon as"
+  },
+  {
+    "question": "16 Would you marry him if he ___ you?",
+    "options": ["would ask", "asks", "did ask", "asked"],
+    "correct_answer": "asked"
+  },
+  {
+    "question": "17 I can’t ___ to buy a new car.",
+    "options": ["afford", "spend", "pay", "think"],
+    "correct_answer": "afford"
+  },
+  {
+    "question": "18 They’ll move to France when their baby ___.",
+    "options": ["will be born", "is being born", "is born", "would be born"],
+    "correct_answer": "is born"
+  },
+  {
+    "question": "19 She speaks English ___ than me.",
+    "options": ["more better", "better", "more well", "so better"],
+    "correct_answer": "better"
+  },
+  {
+    "question": "20 Can I ___ cheque?",
+    "options": ["pay by", "pay with", "pay in", "pay on"],
+    "correct_answer": "pay by"
+  },
+  {
+    "question": "21 I don’t like ___ coffee or tea.",
+    "options": ["neither", "or", "both", "either"],
+    "correct_answer": "either"
+  },
+  {
+    "question": "22 I ___ get in through the window.",
+    "options": ["managed to", "could to", "was able", "managed"],
+    "correct_answer": "managed to"
+  },
+  {
+    "question": "23 I’m tired. I ___ all day.",
+    "options": ["study", "’ve been studying", "’m studying", "was studying"],
+    "correct_answer": "’ve been studying"
+  },
+  {
+    "question": "24 I ___ go to the dentist yesterday.",
+    "options": ["must", "musted", "had to", "have to"],
+    "correct_answer": "had to"
+  },
+  {
+    "question": "25 That’s the boy ___ parents I met.",
+    "options": ["which", "whom", "who", "whose"],
+    "correct_answer": "whose"
+  },
+  {
+    "question": "26 When is that letter ___?",
+    "options": ["going to be sent", "going to send", "will be sent", "to send"],
+    "correct_answer": "going to be sent"
+  },
+  {
+    "question": "27 Is there a tennis ___ near here?",
+    "options": ["pitch", "place", "stadium", "court"],
+    "correct_answer": "court"
+  },
+  {
+    "question": "28 I refused ___ to them.",
+    "options": ["to talk", "talk", "to talking", "talking"],
+    "correct_answer": "to talk"
+  },
+  {
+    "question": "29 Can you tell me where ___?",
+    "options": ["the post office is", "is the post office", "the post office", "post office"],
+    "correct_answer": "the post office is"
+  },
+  {
+    "question": "30 He needs to ___ a diet.",
+    "options": ["do", "get", "go on", "be"],
+    "correct_answer": "go on"
+  },
+  {
+    "question": "31 He said he ___ school in 1998.",
+    "options": ["left", "leaves", "has left", "leave"],
+    "correct_answer": "left"
+  },
+  {
+    "question": "32 He works too hard so it’s not ___ he’s ill.",
+    "options": ["surprise", "to surprise", "surprising", "surprised"],
+    "correct_answer": "surprising"
+  },
+  {
+    "question": "33 I think the battery’s ___ in this camera.",
+    "options": ["out", "missing", "losing", "missed"],
+    "correct_answer": "out"
+  },
+  {
+    "question": "34 He didn’t buy that computer, ___?",
+    "options": ["is it", "didn’t he", "did he", "isn’t it"],
+    "correct_answer": "did he"
+  },
+  {
+    "question": "35 Can you ___ a favour?",
+    "options": ["make", "make me", "do", "do me"],
+    "correct_answer": "do me"
+  },
+  {
+    "question": "36 They don’t get ___ very well.",
+    "options": ["together", "on", "in", "by"],
+    "correct_answer": "on"
+  },
+  {
+    "question": "37 Do you ___ if I open the window?",
+    "options": ["matter", "mind", "think", "wish"],
+    "correct_answer": "mind"
+  },
+  {
+    "question": "38 Tell him ___.",
+    "options": ["not to come", "not come", "not coming", "don’t come"],
+    "correct_answer": "not to come"
+  },
+  {
+    "question": "39 I’ll take some water ___ I get thirsty.",
+    "options": ["so", "although", "in case", "unless"],
+    "correct_answer": "in case"
+  },
+  {
+    "question": "40 I never ___ eat so much.",
+    "options": ["used to", "didn’t used to", "use to", "didn’t use to"],
+    "correct_answer": "used to"
+  }
+]

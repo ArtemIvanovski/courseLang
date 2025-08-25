@@ -1,0 +1,283 @@
+{% load custom_filters %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продолжить курс</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            position: relative; /* Для позиционирования фона */
+            overflow-x: hidden; /* Отключаем горизонтальную прокрутку */
+        }
+
+        /* Фоновая анимация */
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/asfalt-light.png'); /* Текстура фона */
+            z-index: -1; /* Позади всех элементов */
+            opacity: 0.5; /* Прозрачность */
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 800px;
+            width: 90%;
+            margin: 40px auto; /* Центрируем карточку */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: #4CAF50;
+            margin-top: 10px;
+        }
+
+        .course-info {
+            font-size: 18px;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background-color: #007bff;
+            width: 0%; /* Это значение будет обновляться через JavaScript */
+            transition: width 0.5s;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        .back-button, .action-button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin: 0 10px; /* Отступ между кнопками */
+        }
+
+        .back-button:hover, .action-button:hover {
+            background-color: #0056b3;
+        }
+
+        .question {
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .answer {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px; /* Отступ между радиокнопкой и текстом */
+        }
+
+        .answer:hover {
+            background-color: #0056b3;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+            display: none; /* Скрываем сообщение об ошибке по умолчанию */
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            padding: 5px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        label:hover {
+            background-color: #d4d4d4; /* Изменение цвета при наведении */
+        }
+
+        footer {
+            text-align: center;
+            padding: 5px;
+            background-color: #007bff;
+            color: white;
+            position: relative;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="background"></div> <!-- Фоновая анимация -->
+<header>
+    <div class="logo" onclick="window.location.href='/home'">
+        <img src="https://play-lh.googleusercontent.com/CpfKRpAJFFf6zCw466nf9c_wGabMTH-NO1SPIiYGbHzWoth1S-XIo9dhsro2K2zOhg=w240-h480" alt="Логотип">
+        <h1>LinguaWorld</h1>
+    </div>
+</header>
+<div class="card">
+    <h2>{{ course.name }}</h2>
+    <div class="course-info">
+        <p><strong>Язык:</strong> {{ course.language }}</p>
+        <p><strong>Количество уроков:</strong> {{ total_lessons }}</p>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" style="width: {{ completion_percentage }}%;"></div>
+    </div>
+
+    {% if type_lesson == 'theory' %}
+        <h2>Теория: {{ lesson.name }}</h2>
+        <p>{{ lesson.info }}</p>
+        <div>
+            {% for question in lesson.questions %}
+                <div class="question">
+                    <p>{{ question.question }}</p>
+                    <div class="answer" onclick="toggleAnswer(this)">Показать ответ</div>
+                    <p class="hidden">{{ question.correct_answer }}</p>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="buttons">
+            <button class="back-button" onclick="window.location.href='/profile'">Профиль</button>
+            <button class="action-button" onclick="window.location.href='/update_course_progress/{{course.id}}/{{lesson.number}}'">Продолжить</button>
+        </div>
+    {% elif type_lesson == 'practise' %}
+        <h2>Практика: {{ lesson.name }}</h2>
+
+        <form id="testForm" onsubmit="return false;">
+            {% csrf_token %}
+            <div>
+                {% for question in lesson.questions %}
+                    <fieldset>
+                        <legend>{{ question.question }}</legend>
+                        {% for option in question.options %}
+                            <label>
+                                <input type="radio" name="question_{{ forloop.parentloop.counter }}" value="{{ option }}" {% if option == question.user_answer %}checked{% endif %}>
+                                {{ option }}
+                            </label>
+                        {% endfor %}
+                    </fieldset>
+                {% endfor %}
+            </div>
+            <div class="error" id="error-message">Пожалуйста, ответьте на все вопросы перед завершением теста.</div>
+            <button class="action-button" id="submitTestButton" onclick="checkAnswers()">Завершить тест</button>
+        </form>
+
+        <div class="buttons">
+            <button class="back-button" onclick="window.location.href='/profile'">Профиль</button>
+            <button class="action-button" id="continue-button" style="display: none;" onclick="window.location.href='/update_course_progress/{{course.id}}/{{lesson.number}}'">Продолжить</button>
+        </div>
+    {% endif %}
+</div>
+<footer>
+    <p>&copy; 2023 LinguaWorld. Все права защищены.</p>
+</footer>
+<script>
+    function toggleAnswer(element) {
+        const answer = element.nextElementSibling;
+        answer.classList.toggle('hidden');
+    }
+
+    function checkAnswers() {
+        let allAnswered = true;
+        const questions = {{ lesson.questions|count_questions }};
+        const correctAnswers = {{ lesson.questions|answer|safe }};
+        let score = 0;
+
+        for (let i = 1; i <= questions; i++) {
+            const radios = document.getElementsByName(`question_${i}`);
+            const isAnswered = Array.from(radios).some(radio => radio.checked);
+            if (!isAnswered) {
+                allAnswered = false;
+                break;
+            }
+        }
+
+        if (!allAnswered) {
+            document.getElementById('error-message').style.display = 'block'; // Показываем сообщение об ошибке
+        } else {
+            document.getElementById('error-message').style.display = 'none'; // Скрываем сообщение об ошибке
+            for (let i = 1; i <= questions; i++) {
+                const radios = document.getElementsByName(`question_${i}`);
+                const selectedAnswer = Array.from(radios).find(radio => radio.checked)?.value;
+                if (selectedAnswer === correctAnswers[i - 1]) {
+                    score++;
+                }
+            }
+
+            if (score === questions) {
+                alert("Вы правильно ответили на все вопросы!");
+                document.getElementById('continue-button').style.display = 'block'; // Показываем кнопку продолжить
+            } else {
+                alert("Некоторые ответы неверные. Пожалуйста, попробуйте снова.");
+                document.getElementById('continue-button').style.display = 'none'; // Скрываем кнопку продолжить
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

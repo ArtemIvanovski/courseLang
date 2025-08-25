@@ -1,0 +1,206 @@
+[
+  {
+    "question": "1. Parlez-vous français?",
+    "options": [
+      "Non, je ne parle pas français",
+      "Oui, je suis française",
+      "Oui, je parles français et anglais"
+    ],
+    "correct_answer": "Oui, je parles français et anglais"
+  },
+  {
+    "question": "2. Quel ... votre nom ?",
+    "options": ["es", "est", "a"],
+    "correct_answer": "est"
+  },
+  {
+    "question": "3. ....., Monsieur, vous êtes Pierre Dulac ?",
+    "options": ["Excusez-me", "Excuse-moi", "Excusez-moi"],
+    "correct_answer": "Excusez-moi"
+  },
+  {
+    "question": "4. Elle est Américaine, elle parle....",
+    "options": ["américain", "anglaise", "anglais"],
+    "correct_answer": "anglais"
+  },
+  {
+    "question": "5. Quel âge ... -vous ?",
+    "options": ["êtes", "avez", "avons"],
+    "correct_answer": "avez"
+  },
+  {
+    "question": "6. Je suis ... Venise, mais j’habite ... Rome.",
+    "options": ["de, de", "à -", "de, à"],
+    "correct_answer": "de, à"
+  },
+  {
+    "question": "7. C’est la règle de Jacques, c’est ... règle.",
+    "options": ["ton", "sa", "son"],
+    "correct_answer": "sa"
+  },
+  {
+    "question": "8. Ils ont cinq enfants, ... enfants vont à l’école.",
+    "options": ["leurs", "ses", "leur"],
+    "correct_answer": "leurs"
+  },
+  {
+    "question": "9. Je vais ... cinéma avec mon ami Loulou.",
+    "options": ["du", "à la", "au"],
+    "correct_answer": "au"
+  },
+  {
+    "question": "10. Marie aime Luc, elle ... regarde tout le temps.",
+    "options": ["le", "lui", "il"],
+    "correct_answer": "le"
+  },
+  {
+    "question": "11. Je ... donne mon numéro de téléphone, il est gentil.",
+    "options": ["il", "le", "lui"],
+    "correct_answer": "lui"
+  },
+  {
+    "question": "12. Michelle et Sabine sont à Paris, téléphone-.....",
+    "options": ["ils", "les", "leur"],
+    "correct_answer": "leur"
+  },
+  {
+    "question": "13. Tu ......... ce travail en deux jours.",
+    "options": ["as faire", "as fait", "a fait"],
+    "correct_answer": "as fait"
+  },
+  {
+    "question": "14. Ils ont acheté un programme et ils ......... au thêatre.",
+    "options": ["ont allé", "sont allés", "sont allées"],
+    "correct_answer": "sont allés"
+  },
+  {
+    "question": "15. Je suis occupée, tu vois que je .............. lire",
+    "options": ["va", "vais", "viens de"],
+    "correct_answer": "viens de"
+  },
+  {
+    "question": "16. ................... faire une commande, Monsieur ?",
+    "options": ["êtes-vous", "avez-vous", "allez-vous"],
+    "correct_answer": "allez-vous"
+  },
+  {
+    "question": "17. J’aime l’automne, parce qu’ ......... automne il pleut.",
+    "options": ["en", "au", "à l’"],
+    "correct_answer": "à l’"
+  },
+  {
+    "question": "18. Il fait froid dehors, je vais mettre mon..........",
+    "options": ["pull-over", "gants", "veste"],
+    "correct_answer": "pull-over"
+  },
+  {
+    "question": "19. Qu’est-ce que tu prends, toi? Moi, je vais prendre ... thé vert et un morceau ... tarte.",
+    "options": ["une, une", "un, de", "le, de la"],
+    "correct_answer": "un, de"
+  },
+  {
+    "question": "20. Le nouveau président est élu, on .... parle partout dans la ville.",
+    "options": ["y", "en", "le"],
+    "correct_answer": "en"
+  },
+  {
+    "question": "21. ..... partiras-tu en hiver ?",
+    "options": ["qui", "que", "où"],
+    "correct_answer": "où"
+  },
+  {
+    "question": "22. J’ .......... n’importe où avec toi, mon amour!",
+    "options": ["va", "iras", "irai"],
+    "correct_answer": "irai"
+  },
+  {
+    "question": "23. Nous aimons les deux bouquets : celui-.... est élégant, mais .......... est plutôt romantique.",
+    "options": ["là, cette", "çi, celui-là", "çi, ce-là"],
+    "correct_answer": "çi, celui-là"
+  },
+  {
+    "question": "24. J’ ........ de la fièvre parce que j’ ............... froid sous la pluie.",
+    "options": ["étais, avais pris", "avais, avais pris", "suis, étais pris"],
+    "correct_answer": "avais, avais pris"
+  },
+  {
+    "question": "25. Tu (montrer) nos photos sur lesquelles nous (être) nus ?",
+    "options": ["as montré, avons été", "montrais, étions", "as montré, étions"],
+    "correct_answer": "as montré, étions"
+  },
+  {
+    "question": "26. Bon anniversaire ! Je souhaite que tu (être) heureuse !",
+    "options": ["sois", "es", "aies"],
+    "correct_answer": "sois"
+  },
+  {
+    "question": "27. C’est le cadeau de Jean ? Non, c’est pas ............ , il est trop cher.",
+    "options": ["à il", "son", "le sien"],
+    "correct_answer": "le sien"
+  },
+  {
+    "question": "28. Je n’ai ......... envie de te voir en ce moment ! Va-t’en !",
+    "options": ["nul", "aucune", "rien"],
+    "correct_answer": "aucune"
+  },
+  {
+    "question": "29. Je lui ai proposé de l’argent, mais il n’en prendra ......",
+    "options": ["pas jamais", "du tout", "jamais"],
+    "correct_answer": "jamais"
+  },
+  {
+    "question": "30. On pense que tu ..... nul en mathématiques, Julien.",
+    "options": ["soit", "sois", "es"],
+    "correct_answer": "es"
+  },
+  {
+    "question": "31. Dis, mon petit, ........... (pouvoir)-tu me faire plaisir et te taire ?",
+    "options": ["pouvez", "pourriez", "pourrais"],
+    "correct_answer": "pourrais"
+  },
+  {
+    "question": "32. Si j’ ......... (être) célibataire, je te .............. (inviter) au cinéma, ma jolie.",
+    "options": ["était, invitera", "étais, inviterais", "serais, invitais"],
+    "correct_answer": "étais, inviterais"
+  },
+  {
+    "question": "33. Il est devenu un grand artiste ......... soutien permanent de sa mère dévouée.",
+    "options": ["parce que", "grâce au", "malgré le"],
+    "correct_answer": "grâce au"
+  },
+  {
+    "question": "34. Tu as reçu encore une mauvaise note, j’en suis déçue, tu ........ (devoir) étudier mieux.",
+    "options": ["doit", "doiverais", "devrais"],
+    "correct_answer": "devrais"
+  },
+  {
+    "question": "35. Tu es reçu, .............sûr à 100%.",
+    "options": ["j’y suis", "je l’ai", "j’en suis"],
+    "correct_answer": "j’en suis"
+  },
+  {
+    "question": "36. Vas-.... ! Si tu veux, tu peux gagner!",
+    "options": ["t’en", "le", "y"],
+    "correct_answer": "y"
+  },
+  {
+    "question": "37. La police a trouvé le coupable, ................ l’affaire a été close.",
+    "options": ["donc", "c’est quoi", "pourtant"],
+    "correct_answer": "donc"
+  },
+  {
+    "question": "38. ................ tu ne saches rien sur la situation politique, tu essayes de discuter à ce sujet",
+    "options": ["parce que", "bien que", "car"],
+    "correct_answer": "bien que"
+  },
+  {
+    "question": "39. Le médecin a ajouté que le patient ........ (avoir) une rare maladie.",
+    "options": ["a", "avait", "a eu"],
+    "correct_answer": "avait"
+  },
+  {
+    "question": "40. C’est toujours moi qui suis énervée pendant que vous ............. calme et lucide.",
+    "options": ["êtes", "soyez", "étiez"],
+    "correct_answer": "êtes"
+  }
+]

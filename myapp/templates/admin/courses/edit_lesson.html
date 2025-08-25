@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактировать этапы курса "{{ course.name }}"</title>
+    <!-- Подключение шрифтов и стилей -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Общие стили */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        .user-profile h1 {
+            font-size: 18px;
+            margin: 0;
+            color: white;
+        }
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .lesson-container {
+            background-color: #fff;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .lesson-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .lesson-header h2 {
+            margin: 0;
+            color: #007bff;
+        }
+        .button-container {
+            text-align: right;
+        }
+        .button-container button {
+            margin-left: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .button-container button:hover {
+            background-color: #0056b3;
+        }
+        .back-button {
+            background-color: #6c757d;
+        }
+        .back-button:hover {
+            background-color: #5a6268;
+        }
+        .lesson-info {
+            margin-top: 10px;
+            color: #555;
+        }
+        .questions-container {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #eaeaea;
+        }
+        .question-item {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Хедер -->
+    <header>
+        <div class="logo" onclick="window.location.href='/home'">
+            <img src="https://play-lh.googleusercontent.com/CpfKRpAJFFf6zCw466nf9c_wGabMTH-NO1SPIiYGbHzWoth1S-XIo9dhsro2K2zOhg=w240-h480" alt="Логотип">
+            <h1>LinguaWorld</h1>
+        </div>
+        <div class="user-profile">
+            <h1>Добро пожаловать, администратор!</h1>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <h1><i class="fas fa-chalkboard-teacher"></i> Этапы курса "{{ course.name }}"</h1>
+
+        {% if theory_lessons or practise_lessons %}
+            <h2>Этапы:</h2>
+            {% for lesson in theory_lessons %}
+                <div class="lesson-container">
+                    <div class="lesson-header">
+                        <h2>Теория - Этап {{ lesson.number }}</h2>
+                        <div class="button-container">
+                            <form method="POST" style="display:inline;">
+                                {% csrf_token %}
+                                <input type="hidden" name="delete_theory" value="{{ lesson.id }}">
+                                <button type="submit"><i class="fas fa-trash-alt"></i> Удалить</button>
+                            </form>
+                        </div>
+                    </div>
+                    <p class="lesson-info">{{ lesson.info }}</p>
+                    <div class="questions-container">
+                        <h4>Вопросы:</h4>
+                        {% if lesson.questions %}
+                            {% for question in lesson.questions %}
+                                <div class="question-item">
+                                    <strong>{{ question.question }}</strong><br>
+                                    Правильный ответ: {{ question.correct_answer }}<br>
+                                    {% if question.options %}
+                                        Варианты ответов: {{ question.options|join:", " }}
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p>Нет вопросов для этого этапа.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+
+            {% for lesson in practise_lessons %}
+                <div class="lesson-container">
+                    <div class="lesson-header">
+                        <h2>Практика - Этап {{ lesson.number }}</h2>
+                        <div class="button-container">
+                            <form method="POST" style="display:inline;">
+                                {% csrf_token %}
+                                <input type="hidden" name="delete_practise" value="{{ lesson.id }}">
+                                <button type="submit"><i class="fas fa-trash-alt"></i> Удалить</button>
+                            </form>
+                        </div>
+                    </div>
+                    <p class="lesson-info">{{ lesson.info }}</p>
+                    <div class="questions-container">
+                        <h4>Вопросы:</h4>
+                        {% if lesson.questions %}
+                            {% for question in lesson.questions %}
+                                <div class="question-item">
+                                    <strong>{{ question.question }}</strong><br>
+                                    Правильный ответ: {{ question.correct_answer }}<br>
+                                    {% if question.options %}
+                                        Варианты ответов: {{ question.options|join:", " }}
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p>Нет вопросов для этого этапа.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Нет этапов для этого курса.</p>
+        {% endif %}
+
+        <div class="button-container">
+            <a href="{% url 'course_list' %}">
+                <button class="back-button"><i class="fas fa-arrow-left"></i> Назад</button>
+            </a>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <p>&copy; 2023 LinguaWorld. Все права защищены.</p>
+    </footer>
+</body>
+</html>

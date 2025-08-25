@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доступ к курсу</title>
+    <!-- Подключение шрифта и иконок -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Стили -->
+    <style>
+        /* Основные стили */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+        }
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h2 {
+            font-size: 24px;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        .course-info {
+            font-size: 16px;
+            color: #555;
+            margin: 15px 0;
+            text-align: left;
+        }
+        .course-info p {
+            margin: 5px 0;
+        }
+        .message {
+            font-size: 18px;
+            color: #555;
+            margin: 15px 0;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .back-button {
+            background-color: #6c757d;
+            color: white;
+        }
+        .back-button:hover {
+            background-color: #5a6268;
+        }
+        .action-button {
+            background-color: #007bff;
+            color: white;
+        }
+        .action-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="logo" onclick="window.location.href='/home'">
+            <img src="https://play-lh.googleusercontent.com/CpfKRpAJFFf6zCw466nf9c_wGabMTH-NO1SPIiYGbHzWoth1S-XIo9dhsro2K2zOhg=w240-h480" alt="Логотип">
+            <h1>LinguaWorld</h1>
+        </div>
+    </header>
+
+    <!-- Карточка с контентом -->
+    <div class="card">
+        {% if status == 200 %}
+            <h2>{{ course.name }}</h2>
+            <div class="course-info">
+                <p><strong>Описание:</strong> {{ course.description }}</p>
+                <p><strong>Язык:</strong> {{ course.language }}</p>
+                <p><strong>Количество уроков:</strong> {{ total_lessons }}</p>
+            </div>
+            <div class="buttons">
+                <button class="back-button" onclick="window.history.back()">Назад</button>
+                <button class="action-button" onclick="window.location.href='/check_user_course/{{course.id}}'">Начать курс</button>
+            </div>
+        {% elif status == 401 %}
+            <div class="message">{{ message }}</div>
+            <div class="buttons">
+                <button class="back-button" onclick="window.history.back()">Назад</button>
+                {% if test_id %}
+                    <button class="action-button" onclick="window.location.href='/user/tests/take/{{ test_id }}/'">Пройти тест</button>
+                {% endif %}
+            </div>
+        {% elif status == 402 %}
+            <div class="message">{{ message }}</div>
+            <div class="buttons">
+                <button class="back-button" onclick="window.history.back()">Назад</button>
+            </div>
+        {% elif status == 403 %}
+            <div class="message">{{ message }}</div>
+            <div class="buttons">
+                <button class="back-button" onclick="window.history.back()">Назад</button>
+                <button class="action-button" onclick="window.location.href='/check_user_course/{{course.id}}'">Продолжить курс</button>
+            </div>
+        {% elif status == 404 %}
+            <div class="message">{{ message }}</div>
+            <div class="buttons">
+                <button class="back-button" onclick="window.history.back()">Назад</button>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <p>&copy; 2023 LinguaWorld. Все права защищены.</p>
+    </footer>
+</body>
+</html>

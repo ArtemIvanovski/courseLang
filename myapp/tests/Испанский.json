@@ -1,0 +1,127 @@
+[
+  {
+    "question": "1. Laura tiene el pelo _________ y los ojos ____________.",
+    "options": ["negro, azulos", "negros, azulas", "negro, azules"],
+    "correct_answer": "negro, azules"
+  },
+  {
+    "question": "2. ¿Dónde ____________ una farmacia?",
+    "options": ["está", "hay", "es"],
+    "correct_answer": "hay"
+  },
+  {
+    "question": "3. __________ dos y media.",
+    "options": ["son las", "son", "están las"],
+    "correct_answer": "son las"
+  },
+  {
+    "question": "4. Juan y Pedro _____________ ocho horas.",
+    "options": ["trabajáis", "trabaja", "trabajan"],
+    "correct_answer": "trabajan"
+  },
+  {
+    "question": "5. Voy ___________ casa de mi madre.",
+    "options": ["a", "en", "de"],
+    "correct_answer": "a"
+  },
+  {
+    "question": "6. ¿En qué __________ cuando estás lejos de casa?",
+    "options": ["piensas", "pensáis", "pienso"],
+    "correct_answer": "piensas"
+  },
+  {
+    "question": "7. Hoy __________ a las 7 de la mañana.",
+    "options": ["hemos levantado", "nos hemos levantado", "levantarse"],
+    "correct_answer": "nos hemos levantado"
+  },
+  {
+    "question": "8. A Mª Luisa y a Pablo ____________ bailar el tango.",
+    "options": ["les gusta", "se gustan", "les gustan"],
+    "correct_answer": "les gusta"
+  },
+  {
+    "question": "9. _______ casa está al lado del mar.",
+    "options": ["mi", "la mía", "mía"],
+    "correct_answer": "mi"
+  },
+  {
+    "question": "10. _________libros que hay aquí son rojos y _______cartas que hay allí son verdes.",
+    "options": ["Esos/aquellos", "Estos/aquellas", "Estes/aquella"],
+    "correct_answer": "Estos/aquellas"
+  },
+  {
+    "question": "11. Quiero ___________.",
+    "options": ["conocer la ciudad", "ir en la playa", "salir por bailar"],
+    "correct_answer": "conocer la ciudad"
+  },
+  {
+    "question": "12. ¿Te gusta la música electrónica?",
+    "options": ["Me gusta nada", "No, nada me gusta", "No, no me gusta nada"],
+    "correct_answer": "No, no me gusta nada"
+  },
+  {
+    "question": "13. ¿Qué has _________ estas vacaciones? - Me he _________ en casa y he ________ una novela para niños.",
+    "options": ["ido/salido/escrito", "hecho/visto/oído", "hecho/quedado/escrito"],
+    "correct_answer": "hecho/quedado/escrito"
+  },
+  {
+    "question": "14. Normalmente desayuno café con leche, pero hoy_____________________ solo té.",
+    "options": ["ha desayunado", "desayunó", "he desayunado"],
+    "correct_answer": "he desayunado"
+  },
+  {
+    "question": "15. Mi perro es ________ grande ________ el gato.",
+    "options": ["más/que", "más/del", "más/de"],
+    "correct_answer": "más/que"
+  },
+  {
+    "question": "16. ¿Diga? - Sí. ___________ de casa. En cinco minutos estoy allí.",
+    "options": ["estoy saliendo", "soy saliendo", "estoy salir"],
+    "correct_answer": "estoy saliendo"
+  },
+  {
+    "question": "17. ¿Qué te pasa? - He caminado durante horas y _________ los pies.",
+    "options": ["me duelen", "tengo dolor de", "duele"],
+    "correct_answer": "me duelen"
+  },
+  {
+    "question": "18. Ya hemos hecho los deberes, pero todavía no ____________.",
+    "options": ["habéis cenado", "hemos cenado", "cenamos"],
+    "correct_answer": "hemos cenado"
+  },
+  {
+    "question": "19. Todos los días ___________ a las doce de la noche.",
+    "options": ["acostamos", "nos acostamos", "nos hemos acostado"],
+    "correct_answer": "nos acostamos"
+  },
+  {
+    "question": "20. ¿Dónde están los huevos? - __________ he puesto en la nevera.",
+    "options": ["Me", "Los", "Lo"],
+    "correct_answer": "Los"
+  },
+  {
+    "question": "21. Normalmente visito a mis amigos todas las semanas, pero esta semana ___________.",
+    "options": ["no he los visitado", "no he visitado los", "no los he visitado"],
+    "correct_answer": "no los he visitado"
+  },
+  {
+    "question": "22. Cuando éramos niños, ____________ ir a Francia todos los años.",
+    "options": ["solíamos", "solimos", "solemos"],
+    "correct_answer": "solíamos"
+  },
+  {
+    "question": "23. A Marisol ___ molesta el ruido.",
+    "options": ["la", "lo", "le"],
+    "correct_answer": "le"
+  },
+  {
+    "question": "24. El verano pasado cuando ________ de trabajar, ________ a tomar algo.",
+    "options": ["salíamos / íbamos", "salimos / íbamos", "salíamos / fuimos"],
+    "correct_answer": "salíamos / íbamos"
+  },
+  {
+    "question": "25. ¿Puedo abrir la ventana? - Sí, claro_____________.",
+    "options": ["ábrelo", "la ábrela", "ábrela"],
+    "correct_answer": "ábrela"
+  }
+]

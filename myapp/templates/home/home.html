@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная страница</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding-left: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .nav-bar {
+            background-color: #0056b3;
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1529409642042-0a7e01e7a26c');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .intro, .section {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 18px;
+        }
+
+        .offerings {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .offering {
+            flex: 1;
+            margin: 10px;
+            padding: 20px;
+            border: 1px solid #007bff;
+            border-radius: 8px;
+            background-color: white;
+            text-align: center;
+            min-width: 250px;
+        }
+
+        .offering img {
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .reviews {
+            margin: 30px 0;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .review {
+            margin-bottom: 20px;
+        }
+
+        .review h3 {
+            color: #007bff;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat h2 {
+            color: #007bff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 5px;
+            background-color: #007bff;
+            color: white;
+        }
+
+        .button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo" onclick="window.location.href='/home'">
+        <img src="https://play-lh.googleusercontent.com/CpfKRpAJFFf6zCw466nf9c_wGabMTH-NO1SPIiYGbHzWoth1S-XIo9dhsro2K2zOhg=w240-h480" alt="Логотип">
+        <h1>LinguaWorld</h1>
+    </div>
+    <div id="auth-buttons">
+        <a href="/login" class="button"><i class="fas fa-sign-in-alt"></i> Войти</a>
+        <a href="/register" class="button"><i class="fas fa-user-plus"></i> Зарегистрироваться</a>
+    </div>
+</header>
+
+<div class="nav-bar">
+    <a href="/courses"><i class="fas fa-graduation-cap"></i> Курсы</a>
+    <a href="/languages"><i class="fas fa-language"></i> Языки</a>
+    <a href="/about"><i class="fas fa-info-circle"></i> О нас</a>
+    <a href="/contact"><i class="fas fa-envelope"></i> Контакты</a>
+</div>
+
+<div class="container">
+    <div class="hero">
+        <h1>Начните изучение нового языка уже сегодня!</h1>
+    </div>
+
+    <div class="intro">
+        <p>Добро пожаловать в LinguaWorld! Здесь вы найдете курсы по изучению языков для любого уровня. Учите языки в своем ритме с профессиональными наставниками.</p>
+    </div>
+
+    <div class="offerings">
+        <div class="offering">
+            <h2><i class="fas fa-graduation-cap"></i> Курсы</h2>
+            <p>Более 50 курсов по 10 языкам. От начального до профессионального уровня.</p>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcoRna3Xtxfrr0dypaxry5rdU5xiwvUyQ-xg&s" alt="Курсы">
+        </div>
+        <div class="offering">
+            <h2><i class="fas fa-chart-line"></i> Прогресс</h2>
+            <p>Отслеживайте свой прогресс и достигайте новых высот.</p>
+            <img src="https://images.unsplash.com/photo-1507537509458-b8312d35a233" alt="Прогресс">
+        </div>
+        <div class="offering">
+            <h2><i class="fas fa-language"></i> Практика</h2>
+            <p>Общайтесь с носителями языка и участвуйте в дискуссиях.</p>
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b" alt="Практика">
+        </div>
+    </div>
+
+    <div class="reviews">
+        <h2><i class="fas fa-comments"></i> Отзывы наших учеников</h2>
+        <div class="review">
+            <h3>Екатерина</h3>
+            <p>Благодаря LinguaWorld я смогла выучить английский за 6 месяцев! Очень удобная платформа и профессиональные преподаватели.</p>
+        </div>
+        <div class="review">
+            <h3>Иван</h3>
+            <p>Изучение немецкого языка стало настоящим удовольствием. Особенно понравились практические задания.</p>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <h2>10+</h2>
+            <p>Языков</p>
+        </div>
+        <div class="stat">
+            <h2>50+</h2>
+            <p>Курсов</p>
+        </div>
+        <div class="stat">
+            <h2>1000+</h2>
+            <p>Успешных студентов</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2023 LinguaWorld. Все права защищены.</p>
+</footer>
+<script>
+
+async function checkAuthentication() {
+
+try {
+
+const response = await fetch('/isAuthenticated', {
+
+method: 'GET',
+
+headers: {
+
+'Content-Type': 'application/json',
+
+}
+
+});
+
+if (response.ok) {
+
+const data = await response.json();
+
+if (data.message === 'User is authenticated') {
+
+document.getElementById('auth-buttons').innerHTML = `
+
+<a href="/profile" class="button"><i class="fas fa-user-circle"></i> Профиль</a>
+                        <a href="/logout" class="button"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+
+`;
+
+}
+
+}
+
+} catch (error) {
+
+console.error('Ошибка проверки авторизации:', error);
+
+}
+
+}
+
+window.onload = checkAuthentication;
+
+</script>
+
+</body>
+</html>

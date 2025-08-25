@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои курсы - LinguaWorld</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .container {
+            display: flex;
+            flex: 1;
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .filters label {
+            margin: 0 10px 5px;
+            font-weight: bold;
+        }
+
+        .filters select {
+            padding: 10px;
+            margin-right: 15px;
+            border: 1px solid #007bff;
+            border-radius: 4px;
+            width: 200px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: border-color 0.3s;
+        }
+
+        .filters select:focus {
+            border-color: #0056b3;
+        }
+
+        .back-to-profile-button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            justify-content: center;
+            transition: background-color 0.3s;
+            width: 200px;
+            margin: 10px auto;
+        }
+
+        .back-to-profile-button:hover {
+            background-color: #0056b3;
+        }
+
+        .course-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .course-card {
+            border: 1px solid #007bff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            background-color: #f9f9f9;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .course-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .course-description {
+            margin: 15px 0;
+            font-size: 16px;
+            color: #555;
+        }
+
+        .course-info {
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .action-button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            justify-content: center;
+            transition: background-color 0.3s;
+            width: 97%;
+            margin-top: 10px;
+        }
+
+        .action-button:hover {
+            background-color: #218838;
+        }
+
+        .no-courses-message {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+            margin: 20px 0;
+        }
+
+        .start-course-button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .start-course-button:hover {
+            background-color: #0056b3;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo" onclick="window.location.href='/home'">
+        <img src="https://play-lh.googleusercontent.com/CpfKRpAJFFf6zCw466nf9c_wGabMTH-NO1SPIiYGbHzWoth1S-XIo9dhsro2K2zOhg=w240-h480" alt="Логотип">
+        <h1>LinguaWorld</h1>
+    </div>
+    <div class="user-profile">
+        <h1><i class="fas fa-book-open"></i> Мои курсы</h1>
+    </div>
+</header>
+<a href="/profile" class="back-to-profile-button"><i class="fas fa-arrow-left"></i> Вернуться в профиль</a>
+
+<div class="container">
+    <div class="filters">
+        <div>
+            <label for="completed-filter"><i class="fas fa-filter"></i> Фильтр по статусу:</label>
+            <select id="completed-filter" onchange="fetchCourses()">
+                <option value="">Все курсы</option>
+                <option value="true">Завершенные</option>
+                <option value="false">Не завершенные</option>
+            </select>
+        </div>
+        <div>
+            <label for="sort-filter"><i class="fas fa-sort"></i> Сортировка:</label>
+            <select id="sort-filter" onchange="fetchCourses()">
+                <option value="">Выберите...</option>
+                <option value="asc">По возрастанию оставшихся уроков</option>
+                <option value="desc">По убыванию оставшихся уроков</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="course-list" id="courses-list"></div>
+
+    <div id="no-courses-message" class="no-courses-message" style="display: none;">
+        <p><i class="fas fa-info-circle"></i> У вас нет курсов. Начните изучение нового языка прямо сейчас!</p>
+        <a href="/courses" class="start-course-button"><i class="fas fa-play"></i> Начать курс</a>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2023 LinguaWorld. Все права защищены.</p>
+</footer>
+
+<script>
+    async function fetchCourses() {
+        const completedFilter = document.getElementById('completed-filter').value;
+        const sortFilter = document.getElementById('sort-filter').value;
+
+        const query = new URLSearchParams();
+        if (completedFilter) query.append('completed', completedFilter);
+        if (sortFilter) query.append('sort', sortFilter);
+
+        const url = `/get_user_courses?${query.toString()}`;
+
+        try {
+            const response = await fetch(url, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error('Ошибка при загрузке курсов');
+            }
+
+            const data = await response.json();
+            displayCourses(data.courses);
+        } catch (error) {
+            console.error('Ошибка:', error);
+            const noCoursesMessage = document.getElementById('no-courses-message');
+            noCoursesMessage.style.display = 'block';
+        }
+    }
+
+    function displayCourses(courses) {
+        const coursesList = document.getElementById('courses-list');
+        const noCoursesMessage = document.getElementById('no-courses-message');
+        coursesList.innerHTML = '';
+        noCoursesMessage.style.display = 'none';
+
+        if (courses.length === 0) {
+            noCoursesMessage.style.display = 'block';
+            return;
+        }
+
+        courses.forEach(course => {
+            const courseCard = document.createElement('div');
+            courseCard.className = 'course-card';
+            courseCard.innerHTML = `
+                <div class="course-header">
+                    <h2 class="course-name">${course.course_name}</h2>
+                </div>
+                <p class="course-description">${course.description}</p>
+                <div class="course-info">
+                    <div>Язык: <strong>${course.language}</strong></div>
+                    <div>Всего уроков: <strong>${course.total_lessons}</strong></div>
+                    <div>Оставшиеся уроки: <strong>${course.remaining_lessons}</strong></div>
+                    <div>Статус: <strong>${course.completed ? 'Завершен' : 'Не завершен'}</strong></div>
+                </div>
+                ${!course.completed ? `<a href="/check_user_course/${course.course_id}/" class="action-button">Продолжить прохождение</a>` : ''}
+            `;
+            coursesList.appendChild(courseCard);
+        });
+    }
+
+    window.onload = fetchCourses;
+</script>
+
+
+</body>
+</html>

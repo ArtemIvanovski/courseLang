@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить этап</title>
+    <!-- Подключение шрифтов и стилей -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Общие стили */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        .user-profile h1 {
+            font-size: 18px;
+            margin: 0;
+            color: white;
+        }
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .form-input {
+            width: 97%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .form-textarea {
+            width: 97%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        .form-button:hover {
+            background-color: #0056b3;
+        }
+        .back-button {
+            background-color: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .back-button:hover {
+            background-color: #5a6268;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="logo" onclick="window.location.href='/home'">
+            <img src="https://play-lh.googleusercontent.com/CpfKRpAJFFf6zCw466nf9c_wGabMTH-NO1SPIiYGbHzWoth1S-XIo9dhsro2K2zOhg=w240-h480" alt="Логотип">
+            <h1>LinguaWorld</h1>
+        </div>
+        <div class="user-profile">
+            <h1>Добро пожаловать, администратор!</h1>
+        </div>
+    </header>
+
+    <!-- Основной контейнер -->
+    <div class="container">
+        <h1><i class="fas fa-plus-circle"></i> Добавить этап для курса "{{ course.name }}"</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="lesson_type" class="form-label">Тип этапа:</label>
+                <select name="lesson_type" id="lesson_type" class="form-select" required>
+                    <option value="theory">Теория</option>
+                    <option value="practise">Практика</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="number" class="form-label">Номер этапа:</label>
+                <input type="number" name="number" id="number" class="form-input" required>
+                <label for="name" class="form-label">Название этапа:</label>
+                <textarea name="name" id="name" class="form-textarea" required></textarea>
+                <p class="error-message" id="error-message" style="display: none;">Этот номер уже занят. Выберите другой номер.</p>
+            </div>
+
+            <div id="form_fields" class="form-group"></div>
+
+            <button type="submit" class="form-button"><i class="fas fa-save"></i> Добавить этап</button>
+            <a href="{% url 'course_list' %}" class="back-button"><i class="fas fa-arrow-left"></i> Назад</a>
+        </form>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <p>&copy; 2023 LinguaWorld. Все права защищены.</p>
+    </footer>
+
+    <script>
+        const lessonTypeSelect = document.getElementById('lesson_type');
+        const formFieldsDiv = document.getElementById('form_fields');
+        const numberInput = document.getElementById('number');
+        const errorMessage = document.getElementById('error-message');
+        const existingNumbers = JSON.parse('{{ existing_numbers|safe }}');
+        let questionCount = 0;
+
+        lessonTypeSelect.addEventListener('change', updateFormFields);
+        numberInput.addEventListener('input', validateNumber);
+
+        function updateFormFields() {
+            formFieldsDiv.innerHTML = '';
+            const lessonType = lessonTypeSelect.value;
+
+            formFieldsDiv.innerHTML = `
+                <label for="info" class="form-label">Информация по ${lessonType === 'theory' ? 'теории' : 'практике'}:</label>
+                <textarea name="info" id="info" class="form-textarea" required></textarea>
+
+                <label for="questions" class="form-label">Вопросы:</label>
+                <div id="questionsList"></div>
+                <button type="button" id="addQuestion" class="form-button"><i class="fas fa-plus"></i> Добавить вопрос</button>
+            `;
+
+            document.getElementById('addQuestion').addEventListener('click', addQuestion);
+        }
+
+        function addQuestion() {
+            const lessonType = lessonTypeSelect.value;
+            const questionContainer = document.createElement('div');
+            questionContainer.className = 'question-container';
+
+            questionContainer.innerHTML = `
+                <label for="question${questionCount}">Вопрос ${questionCount + 1}:</label>
+                <input type="text" id="question${questionCount}" name="questions[${questionCount}][question]" class="form-input" required>
+                <label for="correctAnswer${questionCount}">Правильный ответ:</label>
+                <input type="text" id="correctAnswer${questionCount}" name="questions[${questionCount}][correct_answer]" class="form-input" required>
+            `;
+
+            if (lessonType === 'practise') {
+                questionContainer.innerHTML += `
+                    <label for="options${questionCount}">Варианты ответов (через запятую):</label>
+                    <input type="text" id="options${questionCount}" name="questions[${questionCount}][options]" class="form-input" required>
+                `;
+            }
+
+            questionContainer.innerHTML += `<span class="remove-question" onclick="removeQuestion(this)"><i class="fas fa-trash"></i> Удалить вопрос</span>`;
+            document.getElementById('questionsList').appendChild(questionContainer);
+            questionCount++;
+        }
+
+        function removeQuestion(element) {
+            const questionContainer = element.parentElement;
+            questionContainer.remove();
+        }
+
+        function validateNumber() {
+            const number = parseInt(numberInput.value, 10);
+            if (existingNumbers.includes(number)) {
+                errorMessage.style.display = 'block';
+                numberInput.setCustomValidity('Этот номер уже занят.');
+            } else {
+                errorMessage.style.display = 'none';
+                numberInput.setCustomValidity('');
+            }
+        }
+
+        updateFormFields();
+    </script>
+</body>
+</html>

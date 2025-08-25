@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курс завершен</title>
+    <!-- Шрифты и иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Стили -->
+    <style>
+        /* Общие стили */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+        }
+        .hero {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: #007bff;
+            position: relative;
+        }
+        .hero h1::before {
+            content: attr(data-text);
+            position: absolute;
+            left: 2px;
+            top: 2px;
+            color: rgba(255, 255, 255, 0.8);
+            z-index: -1;
+            filter: blur(5px);
+        }
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 600px;
+            margin: 20px auto;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .message {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 0 10px;
+            transition: background-color 0.3s;
+        }
+        .back-button {
+            background-color: #6c757d;
+            color: white;
+        }
+        .back-button:hover {
+            background-color: #5a6268;
+        }
+        .action-button {
+            background-color: #007bff;
+            color: white;
+        }
+        .action-button:hover {
+            background-color: #0056b3;
+        }
+        /* Анимация фейерверков */
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="logo" onclick="window.location.href='/home'">
+            <img src="https://play-lh.googleusercontent.com/CpfKRpAJFFf6zCw466nf9c_wGabMTH-NO1SPIiYGbHzWoth1S-XIo9dhsro2K2zOhg=w240-h480" alt="Логотип">
+            <h1>LinguaWorld</h1>
+        </div>
+    </header>
+
+    <!-- Фейерверки -->
+    <canvas id="fireworks"></canvas>
+
+    <!-- Секция карточки -->
+    <div class="card">
+        <h2>Поздравляем! Вы успешно прошли курс {{ course.name }}</h2>
+        <div class="message">Вы можете пройти тест на проверку уровня знаний.</div>
+        <div class="buttons">
+            <button class="back-button" onclick="window.location.href='/profile'">Профиль</button>
+            <button class="action-button" onclick="window.location.href='/user/tests/take/{{ test_id }}/'">Пройти тест</button>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <p>&copy; 2023 LinguaWorld. Все права защищены.</p>
+    </footer>
+
+    <!-- Скрипт фейерверков -->
+    <script>
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Firework {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 3 + 2;
+                this.speed = Math.random() * 4 + 2;
+                this.exploded = false;
+                this.particles = [];
+            }
+            update() {
+                if (this.exploded) {
+                    this.particles.forEach(p => p.update());
+                } else {
+                    this.y -= this.speed;
+                    if (this.y < canvas.height / 2) this.explode();
+                }
+            }
+            explode() {
+                this.exploded = true;
+                for (let i = 0; i < 50 + Math.random() * 50; i++) {
+                    this.particles.push(new Particle(this.x, this.y));
+                }
+            }
+            draw() {
+                if (this.exploded) {
+                    this.particles.forEach(p => p.draw());
+                } else {
+                    ctx.fillStyle = 'white';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 3 + 1;
+                this.speed = Math.random() * 4 + 1;
+                this.angle = Math.random() * 2 * Math.PI;
+            }
+            update() {
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed;
+                this.size *= 0.95;
+            }
+            draw() {
+                ctx.fillStyle = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        const fireworks = [];
+        setInterval(() => {
+            fireworks.push(new Firework(Math.random() * canvas.width, canvas.height));
+        }, 200);
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            fireworks.forEach((fw, i) => {
+                fw.update();
+                fw.draw();
+                if (fw.exploded && !fw.particles.length) fireworks.splice(i, 1);
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>

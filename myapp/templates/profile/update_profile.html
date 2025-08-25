@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Изменение профиля</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .form-container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            max-width: 90%;
+            margin: 40px auto; /* Центрирование по горизонтали с отступом сверху и снизу */
+        }
+
+        h2 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-size: 16px;
+            color: #555;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"] {
+            width: 94%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input[type="text"]:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        button {
+            background-color: #007bff;
+            color: #fff;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .error-message {
+            color: red;
+            display: none;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        .dynamic-input {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .back-button {
+            background-color: #6c757d;
+            margin-top: 15px;
+            padding: 14px;
+        }
+
+        .back-button:hover {
+            background-color: #5a6268;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            position: relative;
+            bottom: 0;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo" onclick="window.location.href='/home'">
+        <img src="https://play-lh.googleusercontent.com/CpfKRpAJFFf6zCw466nf9c_wGabMTH-NO1SPIiYGbHzWoth1S-XIo9dhsro2K2zOhg=w240-h480" alt="Логотип">
+        <h1>LinguaWorld</h1>
+    </div>
+
+</header>
+
+<div class="form-container">
+    <h2>Изменение профиля</h2>
+    <form method="post" id="profile-form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="field-select">Выберите, что вы хотите изменить:</label>
+            <select id="field-select" name="field">
+                <option value="">-- Выберите --</option>
+                <option value="login">Логин</option>
+                <option value="name">Имя</option>
+                <option value="email">Электронная почта</option>
+            </select>
+        </div>
+
+        <div id="dynamic-fields" class="dynamic-input">
+            <div class="form-group">
+                <label for="new-value">Новое значение:</label>
+                <input type="text" id="new-value" name="new_value" required>
+            </div>
+            <div id="login-error" class="error-message">Этот логин уже занят. Пожалуйста, выберите другой.</div>
+            <div id="email-error" class="error-message">Этот email уже зарегистрирован. Пожалуйста, используйте другой.</div>
+            <button type="submit" id="submit-button">Сохранить изменения</button>
+        </div>
+    </form>
+
+    <button class="back-button" onclick="window.location.href='/profile/'">Вернуться в профиль</button>
+</div>
+
+<footer>
+    <p>&copy; 2023 LinguaWorld. Все права защищены.</p>
+</footer>
+
+<script>
+    const fieldSelect = document.getElementById('field-select');
+    const dynamicFields = document.getElementById('dynamic-fields');
+    const newValueField = document.getElementById('new-value');
+    const loginError = document.getElementById('login-error');
+    const emailError = document.getElementById('email-error');
+    const submitButton = document.getElementById('submit-button');
+
+    fieldSelect.addEventListener('change', function() {
+        dynamicFields.style.display = this.value ? 'block' : 'none';
+    });
+
+    newValueField.addEventListener('input', function() {
+        const selectedField = fieldSelect.value;
+        if (selectedField === 'login') {
+            checkLoginAvailability();
+        } else if (selectedField === 'email') {
+            checkEmailAvailability();
+        }
+    });
+
+    async function checkLoginAvailability() {
+        const login = newValueField.value;
+
+        if (login.length >= 3) {
+            try {
+                const response = await fetch('/check-login/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken'),
+                    },
+                    body: JSON.stringify({ login: login })
+                });
+                const data = await response.json();
+
+                loginError.style.display = data.is_taken ? 'block' : 'none';
+                submitButton.disabled = data.is_taken;
+            } catch (error) {
+                console.error('Ошибка при проверке логина:', error);
+            }
+        } else {
+            loginError.style.display = 'none';
+            submitButton.disabled = false;
+        }
+    }
+
+    async function checkEmailAvailability() {
+        const email = newValueField.value;
+        const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+        if (!email) {
+            emailError.style.display = 'none';
+            submitButton.disabled = false;
+            return;
+        }
+
+        if (!emailRegex.test(email)) {
+            emailError.textContent = 'Неверный формат электронной почты.';
+            emailError.style.display = 'block';
+            submitButton.disabled = true;
+            return;
+        }
+
+        try {
+            const response = await fetch('/check-email/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken'),
+                },
+                body: JSON.stringify({ email: email })
+            });
+
+            const data = await response.json();
+            emailError.textContent = data.is_taken ? 'Этот email уже зарегистрирован. Пожалуйста, используйте другой.' : '';
+            emailError.style.display = data.is_taken ? 'block' : 'none';
+            submitButton.disabled = data.is_taken;
+        } catch (error) {
+            console.error('Ошибка при проверке email:', error);
+        }
+    }
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+</script>
+</body>
+</html>

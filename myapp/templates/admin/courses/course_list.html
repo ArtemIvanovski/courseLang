@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление курсами</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        .user-profile h1 {
+            font-size: 18px;
+            margin: 0;
+            color: white;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .action-button {
+            background-color: #007bff;
+            color: white;
+            padding: 8px 12px;
+            display: inline-block;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        .action-button:hover {
+            background-color: #0056b3;
+        }
+        .back-button {
+            background-color: #6c757d;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            margin-top: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+        .back-button:hover {
+            background-color: #5a6268;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo" onclick="window.location.href='/home'">
+            <img src="https://play-lh.googleusercontent.com/CpfKRpAJFFf6zCw466nf9c_wGabMTH-NO1SPIiYGbHzWoth1S-XIo9dhsro2K2zOhg=w240-h480" alt="Логотип">
+            <h1>LinguaWorld</h1>
+        </div>
+        <div class="user-profile">
+            <h1>Добро пожаловать, администратор!</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1><i class="fas fa-book"></i> Управление курсами</h1>
+        <a href="{% url 'admin_panel' %}" class="back-button"><i class="fas fa-arrow-left"></i> Вернуться в админ панель</a>
+        <a href="{% url 'create_course' %}" class="action-button"><i class="fas fa-plus-circle"></i> Создать курс</a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Описание</th>
+                    <th>Уровень</th>
+                    <th>Язык</th>
+                    <th>Количество этапов</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for data in course_data %}
+                <tr>
+                    <td>{{ data.course.name }}</td>
+                    <td>{{ data.course.description }}</td>
+                    <td>{{ data.course.proficiency_level }}</td>
+                    <td>{{ data.course.language.name }}</td>
+                    <td>{{ data.number_of_stages }}</td>
+                    <td>
+                        <button class="action-button" onclick="fetchLessons({{ data.course.id }})">Показать этапы</button>
+                        <button class="action-button" onclick="window.location.href='{% url 'add_lesson' data.course.id %}'">Добавить этапы</button>
+                        <button class="action-button" onclick="window.location.href='{% url 'edit_lesson' data.course.id %}'">Редактировать этапы</button>
+                        <button class="action-button" onclick="window.location.href='{% url 'edit_course' data.course.id %}'">Редактировать</button>
+                        <button class="action-button" onclick="window.location.href='{% url 'delete_course' data.course.id %}'">Удалить</button>
+                    </td>
+                </tr>
+                <tr id="questions-{{ data.course.id }}" style="display: none;">
+                    <td colspan="6">
+                        <div class="lesson-section" id="questions-content-{{ data.course.id }}"></div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 LinguaWorld. Все права защищены.</p>
+    </footer>
+
+    <script>
+        async function fetchLessons(courseId) {
+            const questionsRow = document.getElementById(`questions-${courseId}`);
+            const questionsContent = document.getElementById(`questions-content-${courseId}`);
+            questionsRow.style.display = questionsRow.style.display === 'none' ? 'table-row' : 'none';
+            if (questionsRow.style.display === 'table-row') {
+                try {
+                    const response = await fetch(`/getLessons?id=${courseId}`, {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': getCookie('csrftoken'),
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Ошибка при получении этапов');
+                    }
+
+                    const data = await response.json();
+                    questionsContent.innerHTML = generateLessonsHTML(data);
+                } catch (error) {
+                    console.error('Ошибка:', error);
+                }
+            }
+        }
+
+        function generateLessonsHTML(lessons) {
+            return lessons.map(lesson => {
+                let lessonHTML = `
+                    <div class="lesson-title">Этап ${lesson.number}</div>
+                    <div class="info">${lesson.info}</div>
+                    <div class="questions-container">
+                `;
+                if (lesson.type === 'theory') {
+                    lesson.questions.forEach(q => {
+                        lessonHTML += `<div class="question">${q.question}<br><strong>Ответ: ${q.correct_answer}</strong></div>`;
+                    });
+                } else if (lesson.type === 'practise') {
+                    lesson.questions.forEach(q => {
+                        lessonHTML += `<div class="question"><strong>${q.question}</strong><div class="options"><ul>`;
+                        q.options.forEach(option => {
+                            lessonHTML += `<li class="${option === q.correct_answer ? 'correct-answer' : ''}">${option}</li>`;
+                        });
+                        lessonHTML += `</ul></div></div>`;
+                    });
+                }
+                lessonHTML += `</div>`;
+                return lessonHTML;
+            }).join('');
+        }
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+</body>
+</html>

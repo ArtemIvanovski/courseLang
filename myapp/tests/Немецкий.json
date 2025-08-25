@@ -1,0 +1,127 @@
+[
+  {
+    "question": "1. ……… du mir bitte helfen?",
+    "options": ["können", "kannst", "kann", "könnt"],
+    "correct_answer": "kannst"
+  },
+  {
+    "question": "2. ………..du aus Berlin?",
+    "options": ["bist", "sein", "ist", "sind"],
+    "correct_answer": "bist"
+  },
+  {
+    "question": "3. Montag – Dienstag - …….. Donnerstag.",
+    "options": ["Freitag", "Samstag", "Sonntag", "Mittwoch"],
+    "correct_answer": "Mittwoch"
+  },
+  {
+    "question": "4. Mein Sohn ist nicht da. Er ist zu………….Freundin gefahren.",
+    "options": ["zu seinen", "zu ihrer", "zu sein", "zu seiner"],
+    "correct_answer": "zu seiner"
+  },
+  {
+    "question": "5. ……… Restaurant rufen Sie an, das neue?",
+    "options": ["welcher", "welches", "welche", "welchen"],
+    "correct_answer": "welches"
+  },
+  {
+    "question": "6. Hans interessiert ………… für Musik.",
+    "options": ["ihm", "sich", "er", "----"],
+    "correct_answer": "sich"
+  },
+  {
+    "question": "7. Mein älter- . Bruder ist nach Berlin gefahren.",
+    "options": ["er", "e", "es", "----"],
+    "correct_answer": "er"
+  },
+  {
+    "question": "8. Mein Vater befindet ………….jetzt zu Hause.",
+    "options": ["1", "2", "3", "4"],
+    "correct_answer": "----"
+  },
+  {
+    "question": "9. …….du heute Boot oder Rad gefahren?",
+    "options": ["hast", "sein", "bist", "habst"],
+    "correct_answer": "bist"
+  },
+  {
+    "question": "10. Haben Sie ein Doppelzimmer frei? – Ja, aber nur für zwei Tage, …….Donnerstag kommen neue Gäste.",
+    "options": ["am", "im", "um", "zum"],
+    "correct_answer": "am"
+  },
+  {
+    "question": "11. In Italien ……….. es sehr viele Sehenswürdigkeiten.",
+    "options": ["gebe", "gibst", "gibt", "geben"],
+    "correct_answer": "gibt"
+  },
+  {
+    "question": "12. Wann fangen denn dieses Jahr die Sommerferien an? - ……….Juli.",
+    "options": ["die elfte", "um elften", "am elften", "am elf"],
+    "correct_answer": "am elften"
+  },
+  {
+    "question": "13. Was ist falsch?",
+    "options": ["Liest er gern Krimis?", "Liest er gern Romane?", "Ich lese jetzt sehr viel.", "Früher lase ich nicht so gern."],
+    "correct_answer": "Früher lase ich nicht so gern."
+  },
+  {
+    "question": "14. Man fragt Sie : “Ist dieser Platz noch frei?” .Sie antworten: “ Nein, er ist…..",
+    "options": ["besetzt", "unfrei", "genommen", "gehalten"],
+    "correct_answer": "besetzt"
+  },
+  {
+    "question": "15. Was ist richtig?",
+    "options": ["Wen erwartest du?", "Auf wen erwartest du?", "Auf wem erwartest du?", "Wen wartest du?"],
+    "correct_answer": "Wen wartest du?"
+  },
+  {
+    "question": "16. Du musst ……., der Zug fährt in 10 Minuten ab.",
+    "options": ["sich beeilen", "dich zu beeilen", "beeilt werden", "dich beeilen"],
+    "correct_answer": "dich beeilen"
+  },
+  {
+    "question": "17. Hallo, ich freue mich, dass ………",
+    "options": ["bist du gekommen", "du gekommen bist", "du bist gekommen", "gekommen bist du"],
+    "correct_answer": "du gekommen bist"
+  },
+  {
+    "question": "18. Hör mal zu, weisst du, wie das …….",
+    "options": ["buchstabieren kann", "buchstabiert wird", "buchstabieren soll", "buchstabieren"],
+    "correct_answer": "buchstabiert wird"
+  },
+  {
+    "question": "19. Jedesmal, ……. ich an diesem Haus vorbeigehe, erinnere ich mich an meine Kindheit.",
+    "options": ["wenn", "als", "wann", "ob"],
+    "correct_answer": "wenn"
+  },
+  {
+    "question": "20. Der Bus …….vor einer Stunde ……… .",
+    "options": ["ist abgefahren", "hat abgefahren", "wird abfahren", "wird abgefahren"],
+    "correct_answer": "ist abgefahren"
+  },
+  {
+    "question": "21. Was sagt sie zu ihrem Freund?",
+    "options": ["Fahre du nicht so schnell !", "Fahre nicht so schnell!", "Fahrst du nicht so schnell!"],
+    "correct_answer": "Fahre nicht so schnell!"
+  },
+  {
+    "question": "22. Als Herr Berger um Mitternacht nach Hause kam, ……….seine Frau fest.",
+    "options": ["schlafen", "schlaft", "schlief", "schläft"],
+    "correct_answer": "schlief"
+  },
+  {
+    "question": "23. Sie vergisst dauernd etwas! Sie hat eben…….",
+    "options": ["ein schwaches Gedächtnis", "eine schwache Erinnerung", "eine schwache Bemerkung", "ein schwaches Gedenken"],
+    "correct_answer": "ein schwaches Gedächtnis"
+  },
+  {
+    "question": "24. Hat der Busfahrer der Frau eine Fahrkarte nicht gegeben? -……., er hat ihr eine Fahrkarte gegeben.",
+    "options": ["nein", "nicht", "ja", "doch"],
+    "correct_answer": "doch"
+  },
+  {
+    "question": "25. Nachdem er die Schule …………, began er die Lehre als Bankkaufmann.",
+    "options": ["verlassen hatte", "verliess", "verlässt", "verlassen wird"],
+    "correct_answer": "verlassen hatte"
+  }
+]

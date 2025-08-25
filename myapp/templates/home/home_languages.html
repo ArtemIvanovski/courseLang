@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Языки - LinguaWorld</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding-left: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer; /* Указатель при наведении */
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .nav-bar {
+            background-color: #0056b3;
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #007bff;
+            text-align: center;
+        }
+
+        .language-card {
+            border: 1px solid #007bff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            transition: transform 0.3s;
+            background-color: #f9f9f9;
+        }
+
+        .language-card:hover {
+            transform: scale(1.02);
+        }
+
+        .language-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .difficulty {
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        .description {
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 5px;
+            background-color: #007bff;
+            color: white;
+            position: relative;
+            bottom: 0;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            position: relative;
+            display: inline-block;
+            color: #007bff;
+        }
+
+        .hero h1::before {
+            content: attr(data-text);
+            position: absolute;
+            left: 2px;
+            top: 2px;
+            color: rgba(255, 255, 255, 0.8); /* Белый с прозрачностью */
+            z-index: -1;
+            filter: blur(5px); /* Эффект размытия */
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo" onclick="window.location.href='/home'"> <!-- Логотип теперь ведет на главную страницу -->
+        <img src="https://play-lh.googleusercontent.com/CpfKRpAJFFf6zCw466nf9c_wGabMTH-NO1SPIiYGbHzWoth1S-XIo9dhsro2K2zOhg=w240-h480" alt="Логотип">
+        <h1>LinguaWorld</h1>
+    </div>
+    <div id="auth-buttons">
+        <a href="/login" class="button"><i class="fas fa-sign-in-alt"></i> Войти</a>
+        <a href="/register" class="button"><i class="fas fa-user-plus"></i> Зарегистрироваться</a>
+    </div>
+</header>
+
+<div class="nav-bar">
+    <a href="/courses"><i class="fas fa-graduation-cap"></i> Курсы</a>
+    <a href="/languages"><i class="fas fa-language"></i> Языки</a>
+    <a href="/about"><i class="fas fa-info-circle"></i> О нас</a>
+    <a href="/contact"><i class="fas fa-envelope"></i> Контакты</a>
+</div>
+
+<div class="container">
+    <h2>Доступные языки</h2>
+    <p>В данный момент вы можете выбрать один из следующих языков:</p>
+    <div id="languages-list"></div>
+</div>
+
+<footer>
+    <p>&copy; 2023 LinguaWorld. Все права защищены.</p>
+</footer>
+
+<script>
+    async function fetchLanguages() {
+        try {
+            const response = await fetch('/getLanguages', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error('Ошибка при получении языков');
+            }
+
+            const data = await response.json();
+            displayLanguages(data.languages);
+        } catch (error) {
+            console.error('Ошибка:', error);
+            document.getElementById('languages-list').innerHTML = `<p>Не удалось загрузить языки. Попробуйте позже.</p>`;
+        }
+    }
+
+    function displayLanguages(languages) {
+        const languagesList = document.getElementById('languages-list');
+        languages.forEach(language => {
+            const languageCard = document.createElement('div');
+            languageCard.className = 'language-card';
+            languageCard.innerHTML = `
+                <div class="language-name">${language.name}</div>
+                <div class="difficulty">Уровень сложности: ${language.difficulty}</div>
+                <div class="description">${language.description}</div>
+            `;
+            languagesList.appendChild(languageCard);
+        });
+    }
+
+    async function checkAuthentication() {
+        try {
+            const response = await fetch('/isAuthenticated', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                if (data.message === 'User is authenticated') {
+                    document.getElementById('auth-buttons').innerHTML = `
+                        <a href="/profile" class="button"><i class="fas fa-user-circle"></i> Профиль</a>
+                        <a href="/logout" class="button"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                    `;
+                }
+            }
+        } catch (error) {
+            console.error('Ошибка проверки авторизации:', error);
+        }
+    }
+
+    window.onload = async () => {
+        await checkAuthentication();
+        await fetchLanguages();
+    };
+</script>
+
+</body>
+</html>

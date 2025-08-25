@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ action }} тест</title>
+    <!-- Подключение шрифтов -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Основные стили */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        .user-profile h1 {
+            font-size: 18px;
+            margin: 0;
+            color: white;
+        }
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        select, input, button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .remove-question {
+            color: red;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .back-button {
+            background-color: #6c757d;
+        }
+        .back-button:hover {
+            background-color: #5a6268;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="logo" onclick="window.location.href='/home'">
+            <img src="https://play-lh.googleusercontent.com/CpfKRpAJFFf6zCw466nf9c_wGabMTH-NO1SPIiYGbHzWoth1S-XIo9dhsro2K2zOhg=w240-h480" alt="Логотип">
+            <h1>LinguaWorld</h1>
+        </div>
+        <div class="user-profile">
+            <h1>Добро пожаловать, администратор!</h1>
+        </div>
+    </header>
+
+    <!-- Основной контейнер -->
+    <div class="container">
+        <h1><i class="fas fa-edit"></i> {{ action }} тест</h1>
+        <form id="testForm" method="post" action="{% url 'admin_edit_test' test.id %}">
+            {% csrf_token %}
+            <label for="language">Язык:</label>
+            <select id="language" name="language">
+                {% for language in languages %}
+                <option value="{{ language.id }}" {% if language.id == test.language.id %}selected{% endif %}>
+                    {{ language.name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <div id="questionsList">
+                {% for question in questions %}
+                <div class="question-container">
+                    <label for="question{{ forloop.counter0 }}">Вопрос {{ forloop.counter }}:</label>
+                    <input type="text" id="question{{ forloop.counter0 }}"
+                           name="questions[{{ forloop.counter0 }}][question]"
+                           value="{{ question.question }}" required>
+
+                    <label for="options{{ forloop.counter0 }}">Варианты ответов (через запятую):</label>
+                    <input type="text" id="options{{ forloop.counter0 }}"
+                           name="questions[{{ forloop.counter0 }}][options]"
+                           value="{{ question.options|join:', ' }}" required>
+
+                    <label for="correctAnswer{{ forloop.counter0 }}">Правильный ответ:</label>
+                    <input type="text" id="correctAnswer{{ forloop.counter0 }}"
+                           name="questions[{{ forloop.counter0 }}][correct_answer]"
+                           value="{{ question.correct_answer }}" required>
+
+                    <span class="remove-question" onclick="removeQuestion(this)">Удалить вопрос</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="button" id="addQuestion"><i class="fas fa-plus"></i> Добавить вопрос</button>
+            <br>
+            <button type="submit"><i class="fas fa-save"></i> Сохранить</button>
+            <button type="button" class="back-button" onclick="window.location.href='{% url 'tests_list' %}'"><i class="fas fa-arrow-left"></i> Назад</button>
+        </form>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <p>&copy; 2023 LinguaWorld. Все права защищены.</p>
+    </footer>
+
+    <!-- Скрипт -->
+    <script>
+        let questionCount = {{ questions|length }};
+
+        document.getElementById('addQuestion').addEventListener('click', function () {
+            const questionContainer = document.createElement('div');
+            questionContainer.className = 'question-container';
+            questionContainer.innerHTML = `
+                <label for="question${questionCount}">Вопрос ${questionCount + 1}:</label>
+                <input type="text" id="question${questionCount}" name="questions[${questionCount}][question]" required>
+                <label for="options${questionCount}">Варианты ответов (через запятую):</label>
+                <input type="text" id="options${questionCount}" name="questions[${questionCount}][options]" required>
+                <label for="correctAnswer${questionCount}">Правильный ответ:</label>
+                <input type="text" id="correctAnswer${questionCount}" name="questions[${questionCount}][correct_answer]" required>
+                <span class="remove-question" onclick="removeQuestion(this)">Удалить вопрос</span>
+            `;
+            document.getElementById('questionsList').appendChild(questionContainer);
+            questionCount++;
+        });
+
+        function removeQuestion(element) {
+            const questionContainer = element.parentElement;
+            questionContainer.remove();
+        }
+    </script>
+</body>
+</html>
